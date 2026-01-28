@@ -1,17 +1,31 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import '../App.css'
 
 function Home() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const closeMenu = () => setMenuOpen(false)
+
   return (
     <div className="landing-page">
       {/* Navigation */}
-      <nav className="nav">
+      <nav className={`nav ${menuOpen ? 'nav-open' : ''}`}>
         <Link to="/" className="nav-logo">JESSE MAITLAND</Link>
-        <div className="nav-links">
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <Link to="/courses">Courses</Link>
-          <a href="#contact">Contact</a>
+        <button
+          className={`nav-toggle ${menuOpen ? 'active' : ''}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div className={`nav-links ${menuOpen ? 'active' : ''}`}>
+          <a href="#about" onClick={closeMenu}>About</a>
+          <a href="#services" onClick={closeMenu}>Services</a>
+          <Link to="/courses" onClick={closeMenu}>Courses</Link>
+          <a href="#contact" onClick={closeMenu}>Contact</a>
         </div>
       </nav>
 

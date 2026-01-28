@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import '../App.css'
 
@@ -52,19 +53,31 @@ const courses = [
 ]
 
 function Courses() {
+  const [menuOpen, setMenuOpen] = useState(false)
   const featuredCourse = courses.find(c => c.featured)
   const otherCourses = courses.filter(c => !c.featured)
+
+  const closeMenu = () => setMenuOpen(false)
 
   return (
     <div className="page-wrapper">
       {/* Navigation */}
-      <nav className="nav nav-dark">
+      <nav className={`nav nav-dark ${menuOpen ? 'nav-open' : ''}`}>
         <Link to="/" className="nav-logo">JESSE MAITLAND</Link>
-        <div className="nav-links">
-          <Link to="/#about">About</Link>
-          <Link to="/#services">Services</Link>
-          <Link to="/courses" className="active">Courses</Link>
-          <Link to="/#contact">Contact</Link>
+        <button
+          className={`nav-toggle ${menuOpen ? 'active' : ''}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div className={`nav-links ${menuOpen ? 'active' : ''}`}>
+          <Link to="/#about" onClick={closeMenu}>About</Link>
+          <Link to="/#services" onClick={closeMenu}>Services</Link>
+          <Link to="/courses" className="active" onClick={closeMenu}>Courses</Link>
+          <Link to="/#contact" onClick={closeMenu}>Contact</Link>
         </div>
       </nav>
 

@@ -51,6 +51,41 @@
   opacity: 0.7;
 }
 
+/* Mobile Nav Toggle */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 102;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.nav-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.nav-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
 /* Hero Section */
 .hero {
   position: relative;
@@ -596,6 +631,10 @@
   background: #111;
 }
 
+.nav.nav-dark .nav-toggle span {
+  background: white;
+}
+
 .nav-links a.active {
   opacity: 0.5;
 }
@@ -857,12 +896,34 @@
     font-size: 0.875rem;
   }
 
+  .nav-toggle {
+    display: flex;
+  }
+
   .nav-links {
-    gap: 1.5rem;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .nav-links.active {
+    opacity: 1;
+    visibility: visible;
   }
 
   .nav-links a {
-    font-size: 0.75rem;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
   }
 
   .hero-content {
